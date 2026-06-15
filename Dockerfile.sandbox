@@ -1,0 +1,11 @@
+FROM node:20-alpine
+
+# Set secure working directory
+WORKDIR /usr/src/app
+
+# Drop root privileges for runtime safety
+RUN addgroup -S sandboxgroup && adduser -S sandboxuser -G sandboxgroup
+USER sandboxuser
+
+# Command placeholder (overridden by dynamic executor)
+CMD ["node", "-e"]
